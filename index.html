@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel" aria-labelledby="app-title">
+        <header class="header">
+          <p class="eyebrow">Personal Budget</p>
+          <h1 id="app-title">Expense Tracker</h1>
+        </header>
+
+        <form id="expense-form" class="expense-form">
+          <div class="field">
+            <label for="expense-name">Expense name</label>
+            <input
+              id="expense-name"
+              name="expense-name"
+              type="text"
+              placeholder="Coffee, metro ticket..."
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="expense-amount">Amount</label>
+            <input
+              id="expense-amount"
+              name="expense-amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="0.00"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="expense-category">Category</label>
+            <select id="expense-category" name="expense-category" required>
+              <option value="Food">Food</option>
+              <option value="Travel">Travel</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <button type="submit">Add Expense</button>
+        </form>
+
+        <section class="expenses-section" aria-labelledby="expenses-title">
+          <div class="section-heading">
+            <h2 id="expenses-title">Expenses</h2>
+            <span id="expense-count">0 items</span>
+          </div>
+          <div id="expense-list" class="expense-list"></div>
+        </section>
+
+        <footer class="total-row">
+          <span>Total</span>
+          <strong id="total-amount">&#8377;0.00</strong>
+        </footer>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
