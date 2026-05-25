@@ -144,6 +144,12 @@ button:active {
   margin-bottom: 14px;
 }
 
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 h2 {
   margin-bottom: 0;
   font-size: 1.15rem;
@@ -154,6 +160,25 @@ h2 {
   font-size: 0.9rem;
 }
 
+.clear-button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--accent-dark);
+  font-size: 0.85rem;
+}
+
+.clear-button:hover {
+  background: var(--chip);
+}
+
+.clear-button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
 .expense-list {
   display: grid;
   gap: 12px;
@@ -161,7 +186,7 @@ h2 {
 
 .expense-card {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto;
   gap: 10px 16px;
   align-items: center;
   min-height: 76px;
@@ -169,6 +194,10 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fbfdfc;
+}
+
+.expense-card.is-removing {
+  animation: fade-out-card 220ms ease forwards;
 }
 
 .expense-card h3 {
@@ -192,6 +221,47 @@ h2 {
   font-weight: 700;
 }
 
+.category-food {
+  background: #fff0de;
+  color: #c45a00;
+}
+
+.category-travel {
+  background: #e7f1ff;
+  color: #1769d1;
+}
+
+.category-shopping {
+  background: #ffe8f4;
+  color: #c0266f;
+}
+
+.category-other {
+  background: #f0e7ff;
+  color: #7c3bd1;
+}
+
+.delete-button {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.delete-button:hover {
+  background: #f8eeee;
+}
+
+.delete-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .empty-state {
   margin: 0;
   padding: 18px;
@@ -213,6 +283,12 @@ h2 {
   color: var(--accent-dark);
 }
 
+@keyframes fade-out-card {
+  to {
+    opacity: 0;
+  }
+}
+
 @media (max-width: 680px) {
   .panel {
     padding: 24px;
@@ -223,6 +299,11 @@ h2 {
   }
 
   .expense-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
+  }
+
+  .delete-button {
+    grid-row: 1 / span 2;
+    grid-column: 2;
   }
 }
