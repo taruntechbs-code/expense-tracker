@@ -8,6 +8,10 @@
   --accent-dark: #477060;
   --chip: #edf6f2;
   --shadow: 0 18px 45px rgba(53, 77, 70, 0.14);
+  --food: #ff9f1c;
+  --travel: #2f80ed;
+  --shopping: #ff5fa2;
+  --other: #9b5de5;
 }
 
 * {
@@ -110,8 +114,11 @@ select:focus {
   box-shadow: 0 0 0 4px rgba(95, 141, 123, 0.14);
 }
 
-button {
+.expense-form button {
   grid-column: 1 / -1;
+}
+
+button {
   border: 0;
   background: var(--accent);
   color: #ffffff;
@@ -144,6 +151,11 @@ button:active {
   margin-bottom: 14px;
 }
 
+.section-heading > div {
+  display: grid;
+  gap: 4px;
+}
+
 h2 {
   margin-bottom: 0;
   font-size: 1.15rem;
@@ -154,21 +166,75 @@ h2 {
   font-size: 0.9rem;
 }
 
+.clear-all {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #ffd6df;
+  background: #fff1f4;
+  color: #b4234a;
+  font-size: 0.84rem;
+}
+
+.clear-all:hover {
+  background: #ffe3ea;
+}
+
+.clear-all:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .expense-list {
   display: grid;
   gap: 12px;
 }
 
 .expense-card {
+  --card-accent: var(--accent);
+  --card-accent-soft: rgba(95, 141, 123, 0.14);
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 10px 16px;
   align-items: center;
   min-height: 76px;
   padding: 16px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 55%, white);
+  border-left: 7px solid var(--card-accent);
   border-radius: 8px;
-  background: #fbfdfc;
+  background: linear-gradient(90deg, var(--card-accent-soft), #fbfdfc 45%);
+  box-shadow: 0 10px 26px rgba(53, 77, 70, 0.08);
+  transition: opacity 260ms ease, transform 260ms ease, max-height 260ms ease,
+    margin 260ms ease, padding 260ms ease;
+  overflow: hidden;
+}
+
+.expense-card.food {
+  --card-accent: var(--food);
+  --card-accent-soft: rgba(255, 159, 28, 0.16);
+}
+
+.expense-card.travel {
+  --card-accent: var(--travel);
+  --card-accent-soft: rgba(47, 128, 237, 0.14);
+}
+
+.expense-card.shopping {
+  --card-accent: var(--shopping);
+  --card-accent-soft: rgba(255, 95, 162, 0.15);
+}
+
+.expense-card.other {
+  --card-accent: var(--other);
+  --card-accent-soft: rgba(155, 93, 229, 0.15);
+}
+
+.expense-card.removing {
+  max-height: 0;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
 }
 
 .expense-card h3 {
@@ -179,17 +245,32 @@ h2 {
 
 .expense-card .amount {
   font-weight: 800;
-  color: var(--accent-dark);
+  color: var(--card-accent);
 }
 
 .category {
   width: fit-content;
   padding: 6px 10px;
   border-radius: 999px;
-  background: var(--chip);
-  color: var(--accent-dark);
+  background: var(--card-accent);
+  color: #ffffff;
   font-size: 0.82rem;
   font-weight: 700;
+}
+
+.delete-expense {
+  width: 42px;
+  min-height: 42px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--text);
+  font-size: 1.2rem;
+  box-shadow: 0 8px 18px rgba(38, 49, 47, 0.12);
+}
+
+.delete-expense:hover {
+  background: var(--card-accent);
+  transform: rotate(-8deg) scale(1.06);
 }
 
 .empty-state {
@@ -223,6 +304,19 @@ h2 {
   }
 
   .expense-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .expense-card .amount {
+    grid-column: 1 / 2;
+  }
+
+  .category {
+    grid-column: 1 / 2;
+  }
+
+  .delete-expense {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
   }
 }

@@ -5,6 +5,7 @@ const categoryInput = document.querySelector("#expense-category");
 const expenseList = document.querySelector("#expense-list");
 const expenseCount = document.querySelector("#expense-count");
 const totalAmount = document.querySelector("#total-amount");
+const clearAllButton = document.querySelector("#clear-all");
 
 const STORAGE_KEY = "simple-expense-tracker-expenses";
 
@@ -32,6 +33,10 @@ function formatCurrency(value) {
   return `\u20B9${Number(value).toFixed(2)}`;
 }
 
+function categoryClassName(category) {
+  return category.toLowerCase();
+}
+
 function renderExpenses() {
   expenseList.innerHTML = "";
 
@@ -43,7 +48,8 @@ function renderExpenses() {
   } else {
     expenses.forEach((expense) => {
       const card = document.createElement("article");
-      card.className = "expense-card";
+      card.className = `expense-card ${categoryClassName(expense.category)}`;
+      card.dataset.id = expense.id;
 
       const title = document.createElement("h3");
       title.textContent = expense.name;
@@ -56,7 +62,14 @@ function renderExpenses() {
       category.className = "category";
       category.textContent = expense.category;
 
-      card.append(title, amount, category);
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "delete-expense";
+      deleteButton.type = "button";
+      deleteButton.dataset.id = expense.id;
+      deleteButton.setAttribute("aria-label", `Delete ${expense.name}`);
+      deleteButton.textContent = "\uD83D\uDDD1\uFE0F";
+
+      card.append(title, amount, category, deleteButton);
       expenseList.appendChild(card);
     });
   }
@@ -66,6 +79,23 @@ function renderExpenses() {
   expenseCount.textContent = `${expenses.length} ${
     expenses.length === 1 ? "item" : "items"
   }`;
+  clearAllButton.disabled = expenses.length === 0;
+}
+
+function removeExpense(id) {
+  const card = expenseList.querySelector(`[data-id="${id}"]`);
+
+  if (!card) {
+    return;
+  }
+
+  card.classList.add("removing");
+
+  window.setTimeout(() => {
+    expenses = expenses.filter((expense) => expense.id !== id);
+    saveExpenses();
+    renderExpenses();
+  }, 260);
 }
 
 form.addEventListener("submit", (event) => {
@@ -90,6 +120,32 @@ form.addEventListener("submit", (event) => {
   renderExpenses();
   form.reset();
   nameInput.focus();
+});
+
+expenseList.addEventListener("click", (event) => {
+  const deleteButton = event.target.closest(".delete-expense");
+
+  if (!deleteButton) {
+    return;
+  }
+
+  removeExpense(deleteButton.dataset.id);
+});
+
+clearAllButton.addEventListener("click", () => {
+  const cards = expenseList.querySelectorAll(".expense-card");
+
+  cards.forEach((card, index) => {
+    window.setTimeout(() => {
+      card.classList.add("removing");
+    }, index * 45);
+  });
+
+  window.setTimeout(() => {
+    expenses = [];
+    saveExpenses();
+    renderExpenses();
+  }, Math.max(260, cards.length * 45 + 260));
 });
 
 renderExpenses();
